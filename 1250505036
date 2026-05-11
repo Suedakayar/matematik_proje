@@ -1,0 +1,400 @@
+#include <stdio.h>
+#include <math.h>
+
+#define PI 3.14159265358979323846
+
+//Matematik-II Proje Odevi
+
+
+// --- FONKSIYONLAR ---
+double f1(double x) { return (x * x) - 4; }
+double f2(double x) { return sin(x); }
+double f3_sin(double x) { return sin(x); }
+double f3_cos(double x) { return cos(x); }
+double f4_ust(double x) { return 3.0; }
+double f4_alt(double x) { return sqrt(x); }
+double f5_ust(double x) { return 3 * x - (x * x); }
+double f5_alt(double x) { return (x * x) - 2; }
+double f6_parabol(double x) { return x * x; }
+double f6_teget(double x) { return 4 * x - 4; }
+double f7(double x) { return x * (x * x - 1); }
+double f8(double x) { return x * sin(x); }
+double f9(double x) {
+    return pow(x, 4) + 6 * pow(x, 3) + 9 * pow(x, 2);
+}
+double f10_ust(double x) { return 7 * exp(x); }
+double f10_alt(double x) { return 3 - 2 * exp(x); }
+
+void grafikSoru10() {
+    printf("\n--- SORU 10 GRAFIGI:---y=e^x, y [Aralik: -1.1, 0]\n");
+    printf(" (U: 7e^x, A: 3-2e^x, .: Alan) \n");
+
+    for (double y = 8.0; y >= 0.0; y -= 0.5) {
+        printf("%4.1f |", y);
+        for (double x = -1.5; x <= 0.5; x += 0.08) {
+            double u = f10_ust(x);
+            double a = f10_alt(x);
+
+            if (fabs(u - y) < 0.25) printf(","); // Ust egrisi
+            else if (fabs(a - y) < 0.25) printf("*"); // Alt egrisi
+            else if (fabs(x) < 0.04) printf("|"); // Y ekseni
+            else if (fabs(y) < 0.2) printf("-"); // X ekseni
+            // Alan Isaretleme: Kesisimden y-eksenine kadar
+            else if (x >= -1.098 && x <= 0.0 && y <= u && y >= a) printf(".");
+            else printf(" ");
+        }
+        printf("\n");
+    }
+    printf("       -1.5  -1.1   -0.5    0     0.5   (x)\n");
+}
+
+void grafikSoru9() {
+    printf("\n--- SORU 9 GRAFIGI: y = x^4 + 6x^3 + 9x^2 --- [Aralik: -3, 0]\n");
+    printf(" (*: Fonksiyon, .: Alan) \n");
+
+    // Y ekseni ölçeği (Fonksiyonun tepesi x=-1.5'te yaklasık 5.0 olur)
+    for (double y = 8.0; y >= -1.0; y -= 0.5) {
+        printf("%4.1f |", y);
+        for (double x = -4.0; x <= 1.0; x += 0.15) {
+            double fx = f9(x);
+
+            if (fabs(fx - y) < 0.25) printf("*"); // Egri
+            else if (fabs(x) < 0.08) printf("|"); // Y ekseni
+            else if (fabs(y) < 0.2) printf("-"); // X ekseni
+            // Alan Isaretleme: [-3, 0] araligi
+            else if (x >= -3.0 && x <= 0.0 && y > 0 && y < fx) printf(".");
+            else printf(" ");
+        }
+        printf("\n");
+    }
+    printf("        -3    -2    -1     0     1   (x)\n");
+}
+
+void grafikSoru8() {
+    printf("\n--- SORU 8 GRAFIGI: y = x * sin(x) --- [Aralik: 0, PI]\n");
+    printf(" (*: Fonksiyon, .: Alan) \n");
+
+    // Y ekseni (0 ile yaklasik 2.0-2.5 arasi)
+    for (double y = 2.5; y >= -0.5; y -= 0.25) {
+        printf("%4.2f |", y);
+        for (double x = -0.3; x <= PI + 0.3; x += 0.1) {
+            double fx = f8(x);
+
+            if (fabs(fx - y) < 0.12) printf("*"); // Egri
+            else if (fabs(x) < 0.05) printf("|"); // Y ekseni
+            else if (fabs(y) < 0.1) printf("-"); // X ekseni
+            // Alan Isaretleme
+            else if (x >= 0 && x <= PI && y > 0 && y < fx) printf(".");
+            else printf(" ");
+        }
+        printf("\n");
+    }
+    printf("        0    PI/4   PI/2   3PI/4   PI  (x)\n");
+}
+
+
+
+
+void grafikSoru7() {
+    printf("\n--- SORU 7 GRAFIGI: y = x(x^2-1) --- [Aralik: -1, 1]\n");
+    printf(" (*: Fonksiyon, .: Alanlar) \n");
+
+    for (double y = 1.0; y >= -1.0; y -= 0.15) {
+        printf("%4.2f |", y);
+        for (double x = -1.5; x <= 1.5; x += 0.08) {
+            double fx = f7(x);
+
+            if (fabs(fx - y) < 0.08) printf("*"); // Fonksiyon egrisi
+            else if (fabs(x) < 0.04) printf("|"); // Y ekseni
+            else if (fabs(y) < 0.07) printf("-"); // X ekseni
+            // Alan Isaretleme: Hem ustteki hem alttaki kapali bolgeler
+            else if (x >= -1.0 && x <= 1.0 && ((y > 0 && y < fx) || (y < 0 && y > fx))) {
+                printf(".");
+            }
+            else printf(" ");
+        }
+        printf("\n");
+    }
+    printf("        -1.0   -0.5    0     0.5    1.0   (x)\n");
+}
+
+
+void grafikSoru6() {
+    printf("\n--- SORU 6 GRAFIGI: Parabol ve Teget Dogrusu --- [Aralik: 0, 2]\n");
+    printf(" (P: x^2, T: 4x-4, .: Alan) \n");
+
+    for (double y = 4.5; y >= -0.5; y -= 0.3) {
+        printf("%4.1f |", y);
+        for (double x = -0.5; x <= 2.5; x += 0.1) {
+            double p = f6_parabol(x);
+            double t = f6_teget(x);
+
+            if (fabs(p - y) < 0.15) printf(","); // Parabol
+            else if (x >= 1.0 && fabs(t - y) < 0.15) printf("*"); // Teget
+            else if (fabs(x) < 0.05) printf("|"); // Y ekseni
+            else if (fabs(y) < 0.15) printf("-"); // X ekseni
+            // Alan Isaretleme
+            else if (x >= 0 && x <= 1.0 && y > 0 && y < p) printf(".");
+            else if (x > 1.0 && x <= 2.0 && y > t && y < p) printf(".");
+            else printf(" ");
+        }
+        printf("\n");
+    }
+    printf("        0    0.5    1.0    1.5    2.0   (x)\n");
+}
+
+void grafikSoru5() {
+    printf("\n--- SORU 5 GRAFIGI: Iki Parabol Arasindaki Alan --- [Aralik: -0.5, 2]\n");
+    printf(" (U: 3x-x^2, A: x^2-2, .: Alan) \n");
+
+    for (double y = 3.0; y >= -3.0; y -= 0.3) {
+        printf("%4.1f |", y);
+        for (double x = -1.5; x <= 3.5; x += 0.15) {
+            double u = f5_ust(x);
+            double a = f5_alt(x);
+
+            if (fabs(u - y) < 0.15) printf("*"); // Ust parabol
+            else if (fabs(a - y) < 0.15) printf(","); // Alt parabol
+            else if (fabs(x) < 0.08) printf("|"); // Y ekseni
+            else if (fabs(y) < 0.15) printf("-"); // X ekseni
+            // Alan Isaretleme: Iki parabolun arasi
+            else if (x >= -0.5 && x <= 2.0 && y <= u && y >= a) printf(".");
+            else printf(" ");
+        }
+        printf("\n");
+    }
+    printf("        -1    -0.5    0     1     2     3   (x)\n");
+}
+
+void grafikSoru4() {
+    printf("\n--- SORU 4 GRAFIGI: y = sqrt(x) ve y = 3 --- [Aralik: 0, 9]\n");
+    printf(" (*: sqrt(x), -: y=3 dogrusu, .: Alan) \n");
+
+    for (double y = 4.0; y >= -0.5; y -= 0.25) {
+        printf("%4.2f |", y);
+        for (double x = -0.5; x <= 10.0; x += 0.4) {
+            double fx = sqrt(x);
+
+            if (x >= 0 && fabs(fx - y) < 0.15) printf("*"); // sqrt(x) egrisi
+            else if (fabs(3.0 - y) < 0.1) printf("-"); // y=3 dogrusu
+            else if (fabs(x) < 0.2) printf("|"); // Y ekseni
+            // Alan: y=3 ile sqrt(x) arasi (x=0'dan x=9'a kadar)
+            else if (x >= 0 && x <= 9.0 && y <= 3.0 && y >= fx) printf(".");
+            else printf(" ");
+        }
+        printf("\n");
+    }
+    printf("        0   1   2   3   4   5   6   7   8   9  (x)\n");
+}
+
+void grafikSoru3() {
+    printf("\n--- SORU 3 GRAFIGI: sin(x) ve cos(x) --- [Aralik: 0, PI/2]\n");
+    printf(" (S: sin(x), C: cos(x), .: Alan) \n");
+
+
+    for (double y = 1.2; y >= -0.2; y -= 0.1) {
+        printf("%4.1f ", y);
+        for (double x = -0.2; x <= PI/2 + 0.2; x += 0.05) {
+            double s = f3_sin(x);
+            double c = f3_cos(x);
+
+            if (fabs(s - y) < 0.05) printf("s"); // Sinus egrisi
+            else if (fabs(c - y) < 0.05) printf("c"); // Cosinus egrisi
+            else if (fabs(x) < 0.03) printf("|"); // Y ekseni
+            else if (fabs(y) < 0.05) printf("-"); // X ekseni
+            // Alan Isaretleme: sin(x), cos(x) ve x-ekseni arasi
+            else if (x >= 0 && x <= PI/2 && y > 0 && ((x <= PI/4 && y < s) || (x > PI/4 && y < c))) {
+                printf(".");
+            }
+            else printf(" ");
+        }
+        printf("\n");
+    }
+    printf("        0    PI/6   PI/4   PI/3   PI/2 (x)\n");
+}
+
+void grafikSoru2() {
+    printf("\n--- SORU 2 GRAFIGI: sin(x) ---\n");
+    for (double y = 1.2; y >= -1.2; y -= 0.2) {
+        printf("%4.1f ", y);
+        for (double x = -PI - 0.5; x <= PI + 0.5; x += 0.2) {
+            double fx = f2(x);
+            if (fabs(fx - y) < 0.1) printf("*");
+            else if (fabs(x) < 0.1) printf("|");
+            else if (fabs(y) < 0.1) printf("-");
+            else if (x >= -PI && x <= PI && ((y < 0 && y > fx) || (y > 0 && y < fx))) printf(".");
+            else printf(" ");
+        }
+        printf("\n");
+    }
+}
+void grafikSoru1() {
+    printf("\n--- SORU 1 GRAFIGI: f(x) = x^2 - 4 ---\n");
+    for (double y = 5; y >= -5; y -= 0.5) {
+        printf("%4.1f ", y);
+        for (double x = -3; x <= 4; x += 0.15) {
+            double fx = f1(x);
+            if (fabs(fx - y) < 0.25) printf("*");
+            else if (fabs(x) < 0.07) printf("|");
+            else if (fabs(y) < 0.25) printf("-");
+            else if (x >= -2 && x <= 3 && ((y < 0 && y > fx) || (y > 0 && y < fx))) printf(".");
+            else printf(" ");
+        }
+        printf("\n");
+    }
+}
+
+
+
+// --- ALAN HESAPLAMA ---
+double alanHesapla(double (*func)(double), double alt, double ust) {
+    int n = 100000;
+    double dx = (ust - alt) / n;
+    double toplam = 0;
+    for (int i = 0; i < n; i++) {
+        double x1 = alt + i * dx;
+        double x2 = alt + (i + 1) * dx;
+        toplam += (fabs(func(x1)) + fabs(func(x2))) / 2.0 * dx;
+    }
+    return toplam;
+}
+
+int main() {
+    int secim;
+    while(1) {
+        printf("\n========================================\n");
+        printf("   MATEMATIK-II PROJE ODEVI COZUMLERI   \n");
+        printf("========================================\n");
+        printf("sorular 1-10\n");
+        printf("0. Cikis\n");
+        printf("Seciminiz: ");
+        scanf("%d", &secim);
+
+        if (secim == 1) {
+            grafikSoru1();
+            printf("\n[Soru 1] Sonuc: %.4f\n", alanHesapla(f1, -2, 3));
+        } else if (secim == 2) {
+            grafikSoru2();
+            printf("\n[Soru 2] Sonuc: %.4f\n", alanHesapla(f2, -PI, PI));
+        } else if (secim == 3) {
+            grafikSoru3();
+            // 3. soru iki parcali integral gerektirir: [0, PI/4] sin(x) + [PI/4, PI/2] cos(x)
+            double alan = alanHesapla(f3_sin, 0, PI/4) + alanHesapla(f3_cos, PI/4, PI/2);
+            printf("\n[Soru 3] Toplam Alan: %.4f birimkare\n", alan);
+
+       } else if (secim == 4) {
+            grafikSoru4();
+            // Alan = integral(3 - sqrt(x)) dx  [0'dan 9'a]
+            double dx = (9.0 - 0.0) / 100000;
+            double toplam_alan = 0;
+            for (int i = 0; i < 100000; i++) {
+                double x1 = 0.0 + i * dx;
+                double x2 = 0.0 + (i + 1) * dx;
+                // Üstteki fonksiyon (3) - Alttaki fonksiyon (sqrt(x))
+                double yukseklik1 = 3.0 - sqrt(x1);
+                double yukseklik2 = 3.0 - sqrt(x2);
+                toplam_alan += (yukseklik1 + yukseklik2) / 2.0 * dx;
+            }
+            printf("\n[Soru 4] Hesaplanan Alan: %.4f birimkare\n", toplam_alan);
+
+       }else if (secim == 5) {
+           grafikSoru5();
+           // Kesisim noktalari: -0.5 ve 2.0
+           double alt = -0.5, ust = 2.0;
+           double dx = (ust - alt) / 100000;
+           double toplam_alan = 0;
+           for (int i = 0; i < 100000; i++) {
+               double x1 = alt + i * dx;
+               double x2 = alt + (i + 1) * dx;
+               // Alan = Ustteki Fonksiyon - Alttaki Fonksiyon
+               double h1 = f5_ust(x1) - f5_alt(x1);
+               double h2 = f5_ust(x2) - f5_alt(x2);
+               toplam_alan += (h1 + h2) / 2.0 * dx;
+           }
+           printf("\n[Soru 5] Paraboller Arasindaki Alan: %.4f birimkare\n", toplam_alan);
+
+       }else if (secim == 6) {
+           grafikSoru6();
+           double n = 100000;
+           double toplam_alan = 0;
+
+           // 0'dan 1'e kadar sadece parabolun altindaki alan
+           double dx1 = (1.0 - 0.0) / n;
+           for (int i = 0; i < n; i++) {
+               double x1 = 0.0 + i * dx1;
+               double x2 = 0.0 + (i + 1) * dx1;
+               toplam_alan += (f6_parabol(x1) + f6_parabol(x2)) / 2.0 * dx1;
+           }
+
+           // 1'den 2'ye kadar parabol ile teget arasindaki fark y=4x-4
+           double dx2 = (2.0 - 1.0) / n;
+           for (int i = 0; i < n; i++) {
+               double x1 = 1.0 + i * dx2;
+               double x2 = 1.0 + (i + 1) * dx2;
+               double h1 = f6_parabol(x1) - f6_teget(x1);
+               double h2 = f6_parabol(x2) - f6_teget(x2);
+               toplam_alan += (h1 + h2) / 2.0 * dx2;
+           }
+           printf("\n[Soru 6] Hesaplanan Toplam Alan: %.4f birimkare\n", toplam_alan);
+
+      } else if (secim == 7) {
+           grafikSoru7();
+           // Bu fonksiyon -1 ile 0 arasinda pozitif, 0 ile 1 arasinda negatiftir.
+           // Toplam alan istendigi icin her iki tarafi mutlak degerle topluyoruz.
+           double alt = -1.0, ust = 1.0;
+           double dx = (ust - alt) / 100000;
+           double toplam_alan = 0;
+           for (int i = 0; i < 100000; i++) {
+               double x1 = alt + i * dx;
+               double x2 = alt + (i + 1) * dx;
+               toplam_alan += (fabs(f7(x1)) + fabs(f7(x2))) / 2.0 * dx;
+           }
+           printf("\n[Soru 7] Eksenle Sinirli Toplam Alan: %.4f birimkare\n", toplam_alan);
+
+      }else if (secim == 8) {
+          grafikSoru8();
+          double alt = 0, ust = PI;
+          double dx = (ust - alt) / 100000;
+          double toplam_alan = 0;
+          for (int i = 0; i < 100000; i++) {
+              double x1 = alt + i * dx;
+              double x2 = alt + (i + 1) * dx;
+              // Yamuk yontemiyle integral  y= xsinx
+              toplam_alan += (f8(x1) + f8(x2)) / 2.0 * dx;
+          }
+          printf("\n[Soru 8] Hesaplanan Alan: %.4f birimkare\n", toplam_alan);
+         //y=x^4+6x^3+9x^2 (x^2(x+3)^2)
+      }else if (secim == 9) {
+          grafikSoru9();
+          double alt = -3.0, ust = 0.0;
+          double dx = (ust - alt) / 100000;
+          double toplam_alan = 0;
+          for (int i = 0; i < 100000; i++) {
+              double x1 = alt + i * dx;
+              double x2 = alt + (i + 1) * dx;
+              toplam_alan += (f9(x1) + f9(x2)) / 2.0 * dx;
+          }
+          printf("\n[Soru 9] Kapali Bolge Alani: %.4f birimkare\n", toplam_alan);
+
+      }else if (secim == 10) {
+          grafikSoru10();
+          double alt = log(1.0/3.0); // Kesisim noktasi 3=e^x
+          double ust = 0.0;          // y-ekseni
+          double dx = (ust - alt) / 100000;
+          double toplam_alan = 0;
+          for (int i = 0; i < 100000; i++) {
+              double x1 = alt + i * dx;
+              double x2 = alt + (i + 1) * dx;
+              double h1 = f10_ust(x1) - f10_alt(x1);
+              double h2 = f10_ust(x2) - f10_alt(x2);
+              toplam_alan += (h1 + h2) / 2.0 * dx;
+          }
+          printf("\n[Soru 10] Hesaplanan Alan: %.4f birimkare\n", toplam_alan);
+
+
+        } else if (secim == 0) break;
+        else printf("Gecersiz secim.\n");
+
+    }
+    return 0;
+}
